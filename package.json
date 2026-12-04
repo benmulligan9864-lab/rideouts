@@ -1,0 +1,12 @@
+{
+  "name": "rideout-electric-sessions",
+  "version": "2.0.0",
+  "private": true,
+  "description": "2D pseudo-3D electric dirt bike game with customisation and multiplayer ride-out rooms",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIDEOUT — Electric Sessions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">R</span> RIDEOUT<span class="lime">.</span></a>
+    <div class="top-center"><span class="pulse"></span> ELECTRIC SESSION / ONLINE READY</div>
+    <div class="top-right"><span id="connection">LOCAL SESSION</span><span class="profile-chip" id="profileInitial">R</span></div>
+  </header>
+
+  <main>
+    <section class="hero-row">
+      <div><div class="kicker">ELECTRIC DIRT / FREERIDE / NO LIMITS</div><h1>OWN THE <span>LINE.</span></h1><p>Pick your machine. Build it your way. Find your spot.</p></div>
+      <div class="hero-tag">RIDEOUT<br><b>VOL. 01</b></div>
+    </section>
+
+    <section class="main-grid">
+      <div class="left-column">
+        <section class="panel game-panel">
+          <div class="panel-head">
+            <div><div class="kicker">01 — LIVE SESSION</div><h2 id="mapTitle">UNDERPASS RUN</h2></div>
+            <div class="hud-controls"><span>A / D MOVE</span><span>SPACE JUMP</span><span>SHIFT TRICK</span></div>
+          </div>
+          <div class="viewport">
+            <canvas id="game" width="1100" height="540"></canvas>
+            <div class="viewport-label" id="mapLabel">CITY / UNDERPASS</div>
+            <div class="viewport-weather" id="weatherLabel">EVENING • DRY</div>
+            <div id="trickToast" class="trick-toast">CLEAN LANDING</div>
+            <div class="speed-hud"><b id="speed">000</b><small>KM/H</small></div>
+          </div>
+          <div class="session-stats">
+            <div><small>SCORE</small><strong id="score">000000</strong></div>
+            <div><small>BEST TRICK</small><strong id="bestTrick">—</strong></div>
+            <div><small>BIKE</small><strong id="hudBike">SUR-RON LIGHT BEE</strong></div>
+            <button class="subtle-btn" id="resetBtn">RESET RUN ↻</button>
+          </div>
+        </section>
+
+        <section class="panel map-panel">
+          <div class="panel-head"><div><div class="kicker">02 — LOCATIONS</div><h2>CHOOSE YOUR SPOT</h2></div><span class="count" id="mapCount">15 LOCATIONS</span></div>
+          <div class="map-grid" id="mapGrid"></div>
+        </section>
+      </div>
+
+      <aside class="right-column">
+        <section class="panel garage-panel">
+          <div class="panel-head"><div><div class="kicker">03 — YOUR MACHINE</div><h2>THE GARAGE</h2></div><span class="live-tag">LIVE BUILD</span></div>
+          <div class="bike-stage">
+            <canvas id="bikePreview" width="640" height="260"></canvas>
+            <div class="stage-caption"><span id="bikeModelCaption">SUR-RON LIGHT BEE</span><span>BUILD PREVIEW / 2D</span></div>
+          </div>
+          <label class="field-label">BIKE MODEL</label>
+          <div class="model-picker">
+            <button class="model-btn active" data-model="surron">SUR-RON<br><small>LIGHT BEE</small></button>
+            <button class="model-btn" data-model="stark">STARK<br><small>VARG</small></button>
+            <button class="model-btn" data-model="ebike">E-BIKE<br><small>FREERIDE</small></button>
+          </div>
+
+          <div class="custom-tabs" role="tablist">
+            <button class="tab active" data-tab="colours">COLOURS</button>
+            <button class="tab" data-tab="parts">PARTS</button>
+            <button class="tab" data-tab="rider">RIDER</button>
+          </div>
+          <div class="tab-content active" id="tab-colours">
+            <div class="colour-row"><label>FRAME / BODY<input id="bodyColor" type="color" value="#d7ff36"></label><label>FORKS<input id="forkColor" type="color" value="#222a2e"></label><label>RIMS<input id="rimColor" type="color" value="#f0f1eb"></label></div>
+            <div class="colour-row"><label>SEAT<input id="seatColor" type="color" value="#171b1d"></label><label>DECALS<input id="decalColor" type="color" value="#f5f5ee"></label><label>SWINGARM<input id="swingColor" type="color" value="#aab3b4"></label></div>
+            <label class="field-label">GRAPHICS PACK</label><select id="graphics"><option value="clean">Clean factory</option><option value="race">Race team</option><option value="chaos">Chaos / abstract</option><option value="stealth">Stealth</option><option value="retro">Retro stripes</option></select>
+          </div>
+          <div class="tab-content" id="tab-parts">
+            <div class="select-grid">
+              <label>HANDLEBARS<select id="bars"><option>Stock bars</option><option>High rise bars</option><option>Pro taper bars</option><option>Carbon bars</option></select></label>
+              <label>TYRES<select id="tyres"><option>All-round</option><option>Knobby dirt</option><option>Street slick</option><option>Wide enduro</option></select></label>
+              <label>FRONT LIGHT<select id="light"><option>Standard</option><option>Number plate</option><option>Stealth mask</option><option>LED bar</option></select></label>
+              <label>REAR SETUP<select id="rear"><option>Stock rear</option><option>Short fender</option><option>Race fender</option></select></label>
+              <label>PEG / FOOTREST<select id="pegs"><option>Standard</option><option>Wide pegs</option><option>Black alloy</option></select></label>
+              <label>EXTRAS<select id="extras"><option>None</option><option>Hand guards</option><option>Number plate</option><option>Side graphics</option></select></label>
+            </div>
+          </div>
+          <div class="tab-content" id="tab-rider">
+            <div class="select-grid">
+              <label>HELMET<select id="helmet"><option>Full face</option><option>MX helmet</option><option>Retro full face</option></select></label>
+              <label>JERSEY<select id="jersey"><option>Blackout</option><option>Acid green</option><option>White / grey</option><option>Orange</option><option>Retro blue</option></select></label>
+              <label>PANTS<select id="pants"><option>Enduro pants</option><option>MX pants</option><option>Black cargos</option></select></label>
+              <label>GLOVES<select id="gloves"><option>Black</option><option>White</option><option>Bright green</option></select></label>
+              <label>RIDER NAME<input id="riderName" maxlength="14" value="NEW RIDER"></label>
+              <label>RIDER NUMBER<input id="riderNumber" maxlength="3" value="27"></label>
+            </div>
+          </div>
+          <div class="garage-actions"><button class="primary-btn" id="saveBuild">SAVE BUILD</button><button class="outline-btn" id="randomBuild">RANDOMISE</button></div>
+        </section>
+
+        <section class="panel rideout-panel">
+          <div class="panel-head"><div><div class="kicker">04 — MULTIPLAYER</div><h2>RIDE WITH YOUR CREW</h2></div><span class="live-tag">ROOMS</span></div>
+          <p>Make a private room and share the code with your friends.</p>
+          <button class="primary-btn full" id="createRoom">CREATE RIDE OUT</button>
+          <div class="join-line"><input id="roomCode" maxlength="6" placeholder="ENTER ROOM CODE"><button class="outline-btn" id="joinRoom">JOIN</button></div>
+          <div class="room-status" id="roomStatus">Not connected to a ride out.</div>
+          <div class="members" id="members">● Solo session</div>
+        </section>
+      </aside>
+    </section>
+    <section class="footer-banner"><div><div class="kicker">THE SESSION NEVER ENDS</div><h2>FIND YOUR SPOT. <span>RIDE YOUR WAY.</span></h2></div><div class="key-guide">A / D OR ← / → RIDE &nbsp; · &nbsp; SPACE JUMP &nbsp; · &nbsp; HOLD SHIFT FOR TRICKS</div></section>
+  </main>
+  <footer><span>RIDEOUT © 2026</span><span>ELECTRIC ONLY. BUILT FOR THE RIDE.</span></footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
